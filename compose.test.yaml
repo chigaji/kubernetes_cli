@@ -1,0 +1,10 @@
+name: cli-demo
+
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    environment:
+      APP_ENV: local
+      API_TOKEN: test-only-token

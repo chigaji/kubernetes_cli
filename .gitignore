@@ -1,0 +1,5 @@
+/bin/
+/manifests/
+*.kubeconfig
+.env
+docker-compose.override.yml

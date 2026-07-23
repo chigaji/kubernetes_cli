@@ -1,0 +1,97 @@
+apiVersion: v1
+data:
+  APP_ENV: local
+kind: ConfigMap
+metadata:
+  creationTimestamp: null
+  labels:
+    app.kubernetes.io/instance: cli-demo-web
+    app.kubernetes.io/managed-by: kubernetes-cli
+    app.kubernetes.io/name: web
+    app.kubernetes.io/part-of: cli-demo
+  name: cli-demo-web-env
+  namespace: cli-demo
+---
+apiVersion: v1
+data:
+  API_TOKEN: dGVzdC1vbmx5LXRva2Vu
+kind: Secret
+metadata:
+  creationTimestamp: null
+  labels:
+    app.kubernetes.io/instance: cli-demo-web
+    app.kubernetes.io/managed-by: kubernetes-cli
+    app.kubernetes.io/name: web
+    app.kubernetes.io/part-of: cli-demo
+  name: cli-demo-web-secret
+  namespace: cli-demo
+type: Opaque
+---
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: null
+  labels:
+    app.kubernetes.io/instance: cli-demo-web
+    app.kubernetes.io/managed-by: kubernetes-cli
+    app.kubernetes.io/name: web
+    app.kubernetes.io/part-of: cli-demo
+  name: web
+  namespace: cli-demo
+spec:
+  ports:
+  - name: tcp-80
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app.kubernetes.io/instance: cli-demo-web
+    app.kubernetes.io/name: web
+    app.kubernetes.io/part-of: cli-demo
+  type: ClusterIP
+status:
+  loadBalancer: {}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app.kubernetes.io/instance: cli-demo-web
+    app.kubernetes.io/managed-by: kubernetes-cli
+    app.kubernetes.io/name: web
+    app.kubernetes.io/part-of: cli-demo
+  name: cli-demo-web
+  namespace: cli-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: cli-demo-web
+      app.kubernetes.io/name: web
+      app.kubernetes.io/part-of: cli-demo
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app.kubernetes.io/instance: cli-demo-web
+        app.kubernetes.io/managed-by: kubernetes-cli
+        app.kubernetes.io/name: web
+        app.kubernetes.io/part-of: cli-demo
+    spec:
+      containers:
+      - envFrom:
+        - configMapRef:
+            name: cli-demo-web-env
+        - secretRef:
+            name: cli-demo-web-secret
+        image: nginx:alpine
+        name: web
+        ports:
+        - containerPort: 80
+          name: tcp-80
+          protocol: TCP
+        resources: {}
+        securityContext: {}
+status: {}
